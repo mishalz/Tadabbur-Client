@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Verse from "../components/Verse";
-import "../styling/StudySpace.css";
+// import "../styling/StudySpace.css";
 const StudySpacePage = () => {
   const [verses, setVerses] = useState([]);
   const [page, setPage] = useState(1);

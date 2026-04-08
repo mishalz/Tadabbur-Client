@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import SurahItem from "./SurahItem";
-import "../styling/SurahList.css";
+// import "../styling/SurahList.css";
 import { LoaderCircle } from "lucide-react";
+import { Spinner } from "./ui/spinner";
 
 function SurahList() {
   const [surahlist, setSurahList] = useState([]);
@@ -32,13 +33,13 @@ function SurahList() {
   }, []);
 
   return (
-    <div className="surah-list-section">
+    <div className="mt-5 w-full">
       <h1>Surahs</h1>
       <hr />
-      <div className="surah-list">
+      <div className="flex flex-column align-items-center">
         {loading ? (
           <div>
-            <LoaderCircle />
+            <Spinner />
           </div>
         ) : (
           surahlist &&
