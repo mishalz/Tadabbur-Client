@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import SurahItem from "./SurahItem";
 // import "../styling/SurahList.css";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle, MessageCircleWarning } from "lucide-react";
 import { Spinner } from "./ui/spinner";
 
 function SurahList() {
@@ -14,7 +14,7 @@ function SurahList() {
   useEffect(() => {
     setLoading(true);
     axios
-      .get("/api/quran/surahs", {
+      .get(`${import.meta.env.VITE_API_URL}/api/quran/surahs`, {
         headers: {
           Accept: "application/json",
         },
@@ -33,13 +33,23 @@ function SurahList() {
   }, []);
 
   return (
-    <div className="mt-5 w-full">
+    <div className="w-full">
       <h1>Surahs</h1>
       <hr />
-      <div className="flex flex-column align-items-center">
+      {error && surahlist.length == 0 && (
+        <div className="flex items-center gap-2 bg-destructive/20  text-destructive h-full rounded mt-5">
+          <span>
+            <MessageCircleWarning className="w-4 h-4 text-red-400" />
+          </span>
+          <p className="text-red-400 text-sm">
+            Could not load the Surahs. Please try again.
+          </p>
+        </div>
+      )}
+      <div className="flex flex-column flex-wrap items-center gap-5 mt-5">
         {loading ? (
-          <div>
-            <Spinner />
+          <div className="flex items-center justify-center w-full ">
+            <Spinner className="w-8 h-8" />
           </div>
         ) : (
           surahlist &&
@@ -52,12 +62,6 @@ function SurahList() {
               englishName={surah.translated_name.name}
             />
           ))
-        )}
-
-        {error && surahlist.length == 0 && (
-          <div>
-            <p>Could not load the surahs. Please try again.</p>
-          </div>
         )}
       </div>
     </div>

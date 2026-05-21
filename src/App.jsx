@@ -2,30 +2,28 @@ import Navbar from "./components/Navbar";
 import { Route, Routes } from "react-router-dom";
 import Homepage from "./pages/Homepage";
 import StudySpacePage from "./pages/StudySpacePage";
-import ConnectionsPage from "./pages/ConnectionsPage";
-import NotesPage from "./pages/NotesPage";
-import { routes } from "./utils/Routes";
+import CallbackPage from "./pages/CallbackPage";
 import TitleBar from "./components/TitleBar";
-import { useState } from "react";
-import LoginModal from "./components/LoginModal";
+
+import { useContext } from "react";
+import { UserContext } from "./context/UserContext";
+import BookmarksPage from "./pages/BookmarksPage";
 
 function App() {
-  const [openAuthModal, setOpenAuthModal] = useState(false);
-  const handleOpen = () => setOpenAuthModal(true);
-  const handleClose = () => setOpenAuthModal(false);
-
+  const { user } = useContext(UserContext);
   return (
-    <div className="App">
-      <TitleBar loginHandler={handleOpen} />
-      <div className="page-contents">
-        <Navbar></Navbar>
-        <div className="main-content">
-          <LoginModal openModal={openAuthModal} handleClose={handleClose} />
+    <div className=" h-screen text-foreground">
+      <TitleBar />
+      <div className="container mx-auto flex mt-3 gap-3">
+        <Navbar className="basis-1/6" />
+        <div className="basis-5/6">
           <Routes>
             <Route path="/" exact element={<Homepage />} />
+            <Route path="/callback" element={<CallbackPage />} />
             <Route path="/studyspace" element={<StudySpacePage />} />
-            <Route path="/connections" element={<ConnectionsPage />} />
-            <Route path="/notes" element={<NotesPage />} />
+            {user?.isLoggedIn && (
+              <Route path="/bookmarks" element={<BookmarksPage />} />
+            )}
           </Routes>
         </div>
       </div>

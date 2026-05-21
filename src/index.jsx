@@ -4,14 +4,15 @@ import "./index.css";
 import App from "./App";
 import { BrowserRouter } from "react-router-dom";
 import { UserContextProvider } from "./context/UserContext.jsx";
+import { ResourcesContextProvider } from "./context/ResourcesContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <UserContextProvider>
+  <BrowserRouter>
+    <UserContextProvider>
+      <ResourcesContextProvider>
         <App />
-      </UserContextProvider>
-    </BrowserRouter>
-  </React.StrictMode>,
+      </ResourcesContextProvider>
+    </UserContextProvider>
+  </BrowserRouter>,
 );
